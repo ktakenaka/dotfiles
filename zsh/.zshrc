@@ -31,7 +31,11 @@ cdls() { \cd "$@" && ls }
 
 # peco history selection
 peco-history-selection() {
-  BUFFER=$(history -n 1 | tail -r | awk '!a[$0]++' | peco)
+  if [ "$(uname -s)" = "Darwin" ]; then
+    BUFFER=$(history -n 1 | tail -r | awk '!a[$0]++' | peco)
+  else
+    BUFFER=$(history -n 1 | tac | awk '!a[$0]++' | peco)
+  fi
   CURSOR=$#BUFFER
   zle reset-prompt
 }
@@ -70,7 +74,11 @@ foreground-cd() {
 
 # gsed - git grep + sed
 gsed() {
-  git grep -l "$1" | xargs sed -i '' -e "s/$1/$2/g"
+  if [ "$(uname -s)" = "Darwin" ]; then
+    git grep -l "$1" | xargs sed -i '' -e "s/$1/$2/g"
+  else
+    git grep -l "$1" | xargs sed -i -e "s/$1/$2/g"
+  fi
 }
 
 # ----- #
