@@ -1,6 +1,8 @@
 #!/bin/sh
-mas upgrade
-brew update && brew upgrade `brew outdated`
+if command -v mas >/dev/null 2>&1; then
+  mas upgrade
+fi
+brew update && brew upgrade
 brew upgrade --cask
 brew cleanup
 brew doctor

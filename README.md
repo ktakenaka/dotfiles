@@ -1,6 +1,6 @@
 # Finalize
 ```
-bin/dump.sh
+cmd/dump
 ```
 
 # initialize
@@ -16,6 +16,6 @@ git clone https://github.com/ktakenaka/dotfiles.git
 
 Setup config and install dependencies
 ```
-bin/setup_settings.sh
-bin/install_dependencies.sh
+cmd/setup_settings
+cmd/install_dependencies
 ```

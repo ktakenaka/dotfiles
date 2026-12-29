@@ -1,5 +1,7 @@
 #!/bin/sh
-cp ~/.config/karabiner/karabiner.json ./karabiner
+set -eu
+cd "$(dirname "$0")/.."
+cp ~/.config/karabiner/karabiner.json ./karabiner/
 mkdir -p ./karabiner/assets/complex_modifications
-cp -pR ~/.config/karabiner/assets/complex_modifications/* ./karabiner/assets/complex_modifications
-brew bundle dump
+cp -pR ~/.config/karabiner/assets/complex_modifications/. ./karabiner/assets/complex_modifications/
+brew bundle dump --force

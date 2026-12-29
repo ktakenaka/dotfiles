@@ -11,9 +11,11 @@
 add_to_path_if_not_exists() {
   local directory=$1
   # shellの中でshellを起動すると、zprofileのpathが何回も追加されるので、それを防ぎたい
-  if [[ -d "$directory" ]] && [[ "$PATH" != *":$directory:"* ]]; then
-    export PATH="$directory:$PATH"
-  fi
+  [[ -d "$directory" ]] || return 0
+  case ":$PATH:" in
+    *":$directory:"*) ;;
+    *) export PATH="$directory:$PATH" ;;
+  esac
 }
 
 # ------------ #

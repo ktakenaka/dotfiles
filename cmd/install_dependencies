@@ -1,4 +1,6 @@
 #!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
 brew bundle
 
 # asdf plugins for Go and Terraform (one-time, after bundle):

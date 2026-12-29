@@ -88,7 +88,11 @@ alias cd="cdls"
 alias gcd="ghq-interactive-directory-select-and-cd"
 alias fgcd="foreground-cd"
 
-alias ls='ls --color=auto -G -F'
+if [[ $OSTYPE == darwin* ]]; then
+  alias ls='ls -G -F'
+else
+  alias ls='ls --color=auto -F'
+fi
 alias la='ls -A'
 alias ll='ls -lh'
 alias c='clear'

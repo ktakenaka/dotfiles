@@ -1,24 +1,26 @@
 #!/bin/bash
+set -euo pipefail
+shopt -s dotglob nullglob
 
 link_files() {
   local label=$1
   local src=$2
   local dest=$3
+  local f name
 
   echo "--- $label ---"
   mkdir -p "$dest"
-  for f in $(ls -A "$src")
-  do
-    echo $f
-    ln -f "$src/$f" "$dest/$f"
+  for f in "$src"/*; do
+    name=$(basename "$f")
+    printf '%s\n' "$name"
+    ln -f "$f" "$dest/$name"
   done
 }
 
 echo 'Create links'
 DIRS=(asdf terminal vim zsh ruby tmux)
-DOT_HOME=$HOME/dotfiles
-for dir in ${DIRS[@]}
-do
+DOT_HOME=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+for dir in "${DIRS[@]}"; do
   link_files "$dir" "$DOT_HOME/$dir" "$HOME"
 done
 
